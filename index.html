@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fasal Panna Partners · 60w News Structured Event &amp; Sponsorship Portal</title>
+  <meta name="description" content="Submit and approve structured Krishi Mela, FPO Expo, and Agri-Brand sponsorships for Fasal Panna 60w News with zero layout shift." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <!-- Espresso-Mahogany Header -->
+  <header class="fp-topbar">
+    <div class="fp-topbar-inner">
+      <div class="fp-brand">
+        <div class="fp-brand-mark" aria-hidden="true">🌱</div>
+        <div>
+          <div class="fp-brand-title">
+            Fasal Panna Partners
+            <span class="fp-live-dot" title="Zero-CLS 60w News Slot Engine"></span>
+          </div>
+          <div class="fp-brand-sub">Structured Event, Krishi Fair &amp; Sponsorship Portal · Built-In Approver Gate</div>
+        </div>
+      </div>
+
+      <div class="fp-topbar-actions">
+        <span id="fp-conn-status" class="fp-status-badge">SIMULATOR MODE</span>
+        <button type="button" id="btn-open-sb" class="fp-glass-pill">⚡ Supabase Config</button>
+        <button type="button" id="btn-approver-gate" class="fp-glass-pill">🔒 Approver Login</button>
+        <a href="https://fasalpanna.in/#tab=news" target="_blank" rel="noopener noreferrer" class="fp-glass-pill">
+          fasalpanna.in/#tab=news ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Two-Column Responsive Workspace -->
+  <main class="fp-workspace">
+    <!-- LEFT: Public Structured Partner Input Form -->
+    <section class="fp-panel" aria-label="Partner Campaign Builder">
+      <div class="fp-panel-header">
+        <div>
+          <h1 class="fp-panel-title">Structured Slot Submission</h1>
+          <p class="fp-panel-desc">Strict character caps &amp; 1:1 squircle assets keep the 60w News UI locked at 520px.</p>
+        </div>
+      </div>
+
+      <div class="fp-panel-body">
+        <!-- Public Submission Receipt Banner -->
+        <div id="fp-receipt-banner" class="fp-receipt-banner" hidden>
+          <div id="fp-receipt-text"></div>
+          <button type="button" onclick="this.parentElement.hidden=true" style="border:none;background:transparent;cursor:pointer;font-weight:800;color:#065F46;">✕</button>
+        </div>
+
+        <div class="fp-preset-bar" aria-label="Quick Campaign Presets">
+          <button type="button" class="fp-preset-chip active" data-preset="jaipur_expo">🎪 Jaipur Krishi Expo</button>
+          <button type="button" class="fp-preset-chip" data-preset="kisantech">🚁 KisanTech Drone</button>
+          <button type="button" class="fp-preset-chip" data-preset="icar_pusa">🌾 ICAR Pusa Mela</button>
+          <button type="button" class="fp-preset-chip" data-preset="hindi_camp">🇮🇳 रबी फसल शिविर</button>
+        </div>
+
+        <form id="fp-partner-form" class="fp-form-grid">
+          <div class="fp-field">
+            <label>Placement Slot Mode</label>
+            <div class="fp-segmented">
+              <button type="button" class="fp-seg-btn active" data-slot-mode="vacant_inline">
+                Vacant-Space Strip (&lt;35w)
+              </button>
+              <button type="button" class="fp-seg-btn" data-slot-mode="interstitial_card">
+                6th-Card Interstitial Deck
+              </button>
+            </div>
+          </div>
+
+          <div class="fp-field">
+            <label>Brand-Safe Surface Token</label>
+            <div class="fp-theme-swatches">
+              <button type="button" class="fp-swatch-btn active" data-theme-accent="emerald">
+                <span class="fp-swatch-dot" style="background:#059669;"></span> Emerald Fair
+              </button>
+              <button type="button" class="fp-swatch-btn" data-theme-accent="amber">
+                <span class="fp-swatch-dot" style="background:#EA580C;"></span> Harvest Amber
+              </button>
+              <button type="button" class="fp-swatch-btn" data-theme-accent="slate">
+                <span class="fp-swatch-dot" style="background:#1D4ED8;"></span> NABARD Slate
+              </button>
+            </div>
+          </div>
+
+          <div class="fp-row-2">
+            <div class="fp-field">
+              <label for="in-org">Organizer / Brand</label>
+              <input id="in-org" class="fp-input" type="text" maxlength="48" required />
+            </div>
+            <div class="fp-field">
+              <label for="in-type">Campaign Category</label>
+              <select id="in-type" class="fp-select">
+                <option value="fair">Krishi Fair / Expo</option>
+                <option value="event">Demo Day / Workshop</option>
+                <option value="sponsorship">Brand Sponsorship</option>
+                <option value="fpo_notice">FPO / Grant Notice</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fp-row-2">
+            <div class="fp-field">
+              <label for="in-badge">
+                <span>Pill Badge</span>
+                <span id="cnt-badge" class="fp-char-count">0/24</span>
+              </label>
+              <input id="in-badge" class="fp-input" type="text" maxlength="24" required />
+              <div class="fp-meter"><div id="bar-badge" class="fp-meter-bar"></div></div>
+            </div>
+
+            <div class="fp-field">
+              <label for="in-meta">
+                <span>Date · Venue · Entry</span>
+                <span id="cnt-meta" class="fp-char-count">0/42</span>
+              </label>
+              <input id="in-meta" class="fp-input" type="text" maxlength="42" required />
+              <div class="fp-meter"><div id="bar-meta" class="fp-meter-bar"></div></div>
+            </div>
+          </div>
+
+          <div class="fp-field">
+            <label for="in-title">
+              <span>Headline</span>
+              <span id="cnt-title" class="fp-char-count">0/60</span>
+            </label>
+            <input id="in-title" class="fp-input" type="text" maxlength="60" required />
+            <div class="fp-meter"><div id="bar-title" class="fp-meter-bar"></div></div>
+          </div>
+
+          <div class="fp-field">
+            <label for="in-sub">
+              <span>Farmer / FPO Value Hook</span>
+              <span id="cnt-sub" class="fp-char-count">0/95</span>
+            </label>
+            <input id="in-sub" class="fp-input" type="text" maxlength="95" required />
+            <div class="fp-meter"><div id="bar-sub" class="fp-meter-bar"></div></div>
+          </div>
+
+          <div class="fp-field">
+            <label>1:1 Square Brand / Event Logo (Auto-cropped 240×240)</label>
+            <div class="fp-upload-row">
+              <img id="fp-upload-preview" class="fp-upload-preview" alt="Preview" />
+              <div style="flex:1;min-width:0;">
+                <label for="in-thumb-file" class="fp-upload-btn">📁 Upload Square Logo</label>
+                <input id="in-thumb-file" type="file" accept="image/*" hidden />
+                <div style="font-size:11px;color:#64748B;margin-top:4px;">Uploads to <code>fasal-media/news-promos</code></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fp-row-2">
+            <div class="fp-field">
+              <label for="in-cta-label">
+                <span>CTA Pill Text</span>
+                <span id="cnt-cta" class="fp-char-count">0/16</span>
+              </label>
+              <input id="in-cta-label" class="fp-input" type="text" maxlength="16" required />
+              <div class="fp-meter"><div id="bar-cta" class="fp-meter-bar"></div></div>
+            </div>
+            <div class="fp-field">
+              <label for="in-cta-url">Destination / Registration URL</label>
+              <input id="in-cta-url" class="fp-input" type="url" required />
+            </div>
+          </div>
+
+          <div class="fp-row-2">
+            <div class="fp-field">
+              <label for="in-target-state">Target State</label>
+              <select id="in-target-state" class="fp-select">
+                <option value="ALL">All India (Pan-India)</option>
+                <option value="RJ">Rajasthan (RJ)</option>
+                <option value="MP">Madhya Pradesh (MP)</option>
+                <option value="UP">Uttar Pradesh (UP)</option>
+                <option value="MH">Maharashtra (MH)</option>
+              </select>
+            </div>
+            <div class="fp-field">
+              <label for="in-phone">WhatsApp / Contact</label>
+              <input id="in-phone" class="fp-input" type="text" maxlength="20" placeholder="+91 98290 XXXXX" />
+            </div>
+          </div>
+
+          <div class="fp-field">
+            <label>Target 60w News Desks</label>
+            <div id="fp-desk-pills" class="fp-desk-pills"></div>
+          </div>
+
+          <button type="submit" id="btn-submit-slot" class="fp-submit-btn">
+            Submit Campaign for Approval -&gt;
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RIGHT: Live 60w News Simulator + GATED Approver Console (Hidden from public sponsors) -->
+    <section class="fp-panel" aria-label="Live 60w News Card Preview and Gated Approver Console">
+      <div class="fp-tabs-header">
+        <div class="fp-tab-group">
+          <button type="button" class="fp-tab-btn active" data-tab-target="preview">📱 Live 60w News Card</button>
+          <!-- Strictly hidden unless Approver Login is unlocked -->
+          <button type="button" id="tab-btn-queue" class="fp-tab-btn" data-tab-target="queue" hidden>
+            🛡️ Approver Console
+            <span id="pending-count-badge" class="fp-pending-count-badge" hidden>0</span>
+          </button>
+          <button type="button" id="tab-btn-sql" class="fp-tab-btn" data-tab-target="sql" hidden>
+            🗄️ SQL &amp; Payload
+          </button>
+        </div>
+        <span id="sim-slot-state" style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:#047857;">
+          Active in Vacant Space (520px Height Locked)
+        </span>
+      </div>
+
+      <!-- TAB 1: PUBLIC LIVE 60w NEWS SIMULATOR -->
+      <div id="pane-preview">
+        <div class="fp-sim-toolbar">
+          <div class="fp-story-toggles">
+            <span style="font-size:11.5px;font-weight:700;color:#475569;margin-right:4px;">Test Story Length:</span>
+            <button type="button" class="fp-story-btn active" data-story="short_5w">5w Story (Vacant)</button>
+            <button type="button" class="fp-story-btn" data-story="mid_26w">26w Mandi Wire (Vacant)</button>
+            <button type="button" class="fp-story-btn" data-story="full_58w">58w Full Story (Auto-Hide)</button>
+          </div>
+
+          <div class="fp-sim-filters">
+            <select id="sim-geo-select" class="fp-mini-select" aria-label="Simulated Reader Location">
+              <option value="RJ:Jaipur">Reader: Jaipur, RJ</option>
+              <option value="RJ:Dausa">Reader: Dausa, RJ</option>
+              <option value="MP:Indore">Reader: Indore, MP</option>
+              <option value="UP:Varanasi">Reader: Varanasi, UP</option>
+            </select>
+
+            <select id="sim-desk-select" class="fp-mini-select" aria-label="Simulated Active News Desk">
+              <option value="Startups & Funding">Desk: Startups &amp; Funding</option>
+              <option value="FPO & Processing">Desk: FPO &amp; Processing</option>
+              <option value="Markets & Trade">Desk: Markets &amp; Trade</option>
+              <option value="Crop Tech & ICAR">Desk: Crop Tech &amp; ICAR</option>
+              <option value="Policy & MSP">Desk: Policy &amp; MSP</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fp-sim-stage">
+          <div class="fp-news-shell">
+            <div class="fp-shell-topbar">
+              <div class="fp-shell-loc">
+                <span>🌱 Fasal Panna</span>
+                <span id="sim-loc-pill" class="fp-shell-pill">📍 Jaipur, RJ</span>
+                <span class="fp-shell-pill">🌾 1 Acre</span>
+              </div>
+              <span class="fp-shell-pill">🌐 EN / HI</span>
+            </div>
+
+            <div class="fp-shell-desks">
+              <span class="fp-shell-desk-chip" data-desk="ALL">⚡ All Live</span>
+              <span class="fp-shell-desk-chip active" data-desk="Startups & Funding">🚀 Startups &amp; Funding</span>
+              <span class="fp-shell-desk-chip" data-desk="FPO & Processing">🏭 FPO &amp; Processing</span>
+              <span class="fp-shell-desk-chip" data-desk="Policy & MSP">🏛️ Policy &amp; MSP</span>
+              <span class="fp-shell-desk-chip" data-desk="Markets & Trade">📈 Markets &amp; Trade</span>
+            </div>
+
+            <article class="fp-news-card">
+              <div class="fp-card-hero">
+                <svg viewBox="0 0 640 180" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fpHeroBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#03281E" />
+                      <stop offset="55%" stop-color="#064E3B" />
+                      <stop offset="100%" stop-color="#04392B" />
+                    </linearGradient>
+                    <linearGradient id="fpBarGold" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FDE047" />
+                      <stop offset="100%" stop-color="#CA8A04" />
+                    </linearGradient>
+                    <linearGradient id="fpBarEm" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#34D399" />
+                      <stop offset="100%" stop-color="#059669" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="180" fill="url(#fpHeroBg)" />
+                  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                    <line x1="0" y1="45" x2="640" y2="45" />
+                    <line x1="0" y1="90" x2="640" y2="90" />
+                    <line x1="0" y1="135" x2="640" y2="135" />
+                  </g>
+                  <rect x="150" y="122" width="28" height="58" rx="4" fill="url(#fpBarEm)" opacity="0.45" />
+                  <rect x="196" y="98" width="28" height="82" rx="4" fill="url(#fpBarEm)" opacity="0.65" />
+                  <rect x="242" y="72" width="28" height="108" rx="4" fill="url(#fpBarEm)" opacity="0.85" />
+                  <rect x="288" y="38" width="30" height="142" rx="5" fill="url(#fpBarGold)" />
+                  <path d="M120 140 Q 210 92, 303 36" fill="none" stroke="#ECFDF5" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="303" cy="36" r="5.5" fill="#FDE047" />
+                  <circle cx="430" cy="84" r="46" fill="rgba(16,185,129,0.12)" stroke="rgba(167,243,208,0.35)" stroke-width="1.5" />
+                  <path d="M430 108 L430 74 M430 84 C414 84, 412 68, 426 66 C430 66, 430 78, 430 84 Z M430 78 C446 78, 448 62, 434 60 C430 60, 430 72, 430 78 Z" stroke="#6EE7B7" stroke-width="3" fill="none" stroke-linecap="round" />
+                </svg>
+
+                <span id="card-hero-tag" class="fp-hero-top-left">✓ Agritech &amp; Startups</span>
+                <div class="fp-hero-top-right">
+                  <span class="fp-hero-chip">8h ago</span>
+                  <span class="fp-hero-chip listen">🔊 Listen</span>
+                </div>
+                <span id="card-pill-tag" class="fp-hero-bottom-left"># AGRITECH &amp; VENTURE</span>
+                <div class="fp-hero-bottom-right">
+                  <span id="card-word-pill" class="fp-word-pill">5 words · ~20s</span>
+                  <span id="card-index-pill" class="fp-count-pill">8 / 38</span>
+                </div>
+              </div>
+
+              <div class="fp-news-body">
+                <h2 id="card-title" class="fp-news-title">Wrap · 2026 - Inc42</h2>
+                <p id="card-summary" class="fp-news-summary">Wrap · 2026 - Inc42</p>
+
+                <aside id="fp-vacant-promo" class="fp-promo-strip" aria-label="Sponsored Agri Event">
+                  <img id="fp-promo-thumb" class="fp-promo-thumb" alt="Partner thumbnail" />
+                  <div class="fp-promo-content">
+                    <div class="fp-promo-top-row">
+                      <span id="fp-promo-badge" class="fp-promo-badge">KRISHI FAIR · JAIPUR</span>
+                      <span id="fp-promo-meta" class="fp-promo-meta">14–16 Feb · Sitapura · Free</span>
+                      <span class="fp-promo-tag">Partner</span>
+                    </div>
+                    <h4 id="fp-promo-title" class="fp-promo-title">Rajasthan AgriTech &amp; FPO Machinery Expo 2027</h4>
+                    <p id="fp-promo-sub" class="fp-promo-sub">Live drone spray trials, NABARD FPO pavilion &amp; 120+ seed stalls.</p>
+                  </div>
+                  <a id="fp-promo-cta" class="fp-promo-cta" href="#" target="_blank" rel="noopener noreferrer">Free Pass ↗</a>
+                </aside>
+
+                <div class="fp-impact-bar">
+                  <span>💡 <strong>Impact:</strong> <span id="card-impact-text">Track DPIIT, RKVY-RAFTAAR &amp; NABARD windows for non-dilutive agri capital.</span></span>
+                  <span class="fp-discuss-pill">💬 Discuss</span>
+                </div>
+              </div>
+
+              <div class="fp-card-actions">
+                <a id="card-source-btn" href="#" class="fp-act-btn">🔗 Source ↗</a>
+                <button type="button" class="fp-act-btn">🔖 Save</button>
+                <button type="button" class="fp-act-btn share">📲 Share</button>
+                <button type="button" class="fp-act-btn">Next ↓</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="fp-telemetry-bar">
+            <span style="font-weight:700;color:#334155;">Silent Preview Telemetry (<code>track_promo_event</code>)</span>
+            <div class="fp-metric-group">
+              <span>Impressions: <strong id="metric-imp">1</strong></span>
+              <span>Clicks: <strong id="metric-clk">0</strong></span>
+              <span>CTR: <strong id="metric-ctr">0.0%</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: GATED PARTNER-PORTAL APPROVER CONSOLE -->
+      <div id="pane-queue" class="fp-view-pane" hidden>
+        <div class="fp-approver-banner">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:14.5px;color:#064E3B;">
+              🛡️ Partner Portal Approver Console
+            </div>
+            <div id="approver-identity-label" style="font-size:12px;color:#047857;">
+              Verified Session
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="btn-refresh-queue" class="fp-btn-sm">🔄 Refresh</button>
+            <button type="button" id="btn-lock-console" class="fp-btn-sm reject">🔒 Lock Console</button>
+          </div>
+        </div>
+
+        <div class="fp-kpi-grid">
+          <div class="fp-kpi-card">
+            <div class="fp-kpi-label">Pending Approval</div>
+            <div id="kpi-pending" class="fp-kpi-val" style="color:#EA580C;">0</div>
+          </div>
+          <div class="fp-kpi-card">
+            <div class="fp-kpi-label">Approved &amp; Live</div>
+            <div id="kpi-live" class="fp-kpi-val" style="color:#059669;">0</div>
+          </div>
+          <div class="fp-kpi-card">
+            <div class="fp-kpi-label">Total Impressions</div>
+            <div id="kpi-imp" class="fp-kpi-val">0</div>
+          </div>
+          <div class="fp-kpi-card">
+            <div class="fp-kpi-label">Clicks (Avg CTR)</div>
+            <div id="kpi-ctr" class="fp-kpi-val">0 (0.0%)</div>
+          </div>
+        </div>
+
+        <div class="fp-filter-bar">
+          <div class="fp-filter-pills">
+            <button type="button" class="fp-filter-btn active" data-q-filter="all">All Submissions</button>
+            <button type="button" class="fp-filter-btn" data-q-filter="pending">Pending Review</button>
+            <button type="button" class="fp-filter-btn" data-q-filter="approved">Approved / Live</button>
+            <button type="button" class="fp-filter-btn" data-q-filter="paused">Paused</button>
+            <button type="button" class="fp-filter-btn" data-q-filter="rejected">Rejected</button>
+          </div>
+        </div>
+
+        <div id="fp-queue-list" class="fp-queue-list"></div>
+      </div>
+
+      <!-- TAB 3: GATED SUPABASE SQL & JSON INSPECTOR -->
+      <div id="pane-sql" class="fp-view-pane" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-family:var(--font-display);font-size:13.5px;">Ready-to-Run PostgreSQL INSERT</strong>
+          <button type="button" id="btn-copy-sql" class="fp-btn-sm">📋 Copy SQL</button>
+        </div>
+        <pre id="code-sql" class="fp-code-box"></pre>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px;">
+          <strong style="font-family:var(--font-display);font-size:13.5px;">Structured JSON Slot Payload</strong>
+          <button type="button" id="btn-copy-json" class="fp-btn-sm">📋 Copy JSON</button>
+        </div>
+        <pre id="code-json" class="fp-code-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- GATED APPROVER LOGIN MODAL (Partner Portal Only) -->
+  <div id="fp-approver-modal" class="fp-modal-backdrop" hidden>
+    <div class="fp-modal" role="dialog" aria-modal="true" aria-labelledby="approver-modal-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <h3 id="approver-modal-title" style="margin:0;font-family:var(--font-display);font-size:17.5px;">
+          🛡️ Partner Portal Approver Access
+        </h3>
+        <button type="button" id="btn-close-approver" style="border:none;background:transparent;font-size:18px;cursor:pointer;color:#64748B;">✕</button>
+      </div>
+      <p id="approver-mode-hint" style="margin:0 0 14px;font-size:12.5px;color:#64748B;">
+        Simulator mode active. Test Approver Console using demo passkey <code>fp-demo-approve</code>.
+      </p>
+
+      <div class="fp-segmented" style="margin-bottom:14px;">
+        <button type="button" class="fp-seg-btn active" data-auth-tab="passkey">🔑 Approver Passkey</button>
+        <button type="button" class="fp-seg-btn" data-auth-tab="email">📧 Supabase Admin Login</button>
+      </div>
+
+      <!-- Separate forms for Passkey RPC vs Supabase Admin Email -->
+      <form id="form-unlock-passkey" class="fp-form-grid">
+        <div class="fp-field">
+          <label for="approver-passkey-input">Secret Approver Passkey</label>
+          <input
+            id="approver-passkey-input"
+            class="fp-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter passkey configured in schema.sql"
+            required
+          />
+        </div>
+        <button type="submit" class="fp-submit-btn" style="background:linear-gradient(135deg,#059669 0%,#047857 100%);box-shadow:0 6px 18px -4px rgba(5,150,105,0.45);">
+          Unlock Approver Console -&gt;
+        </button>
+      </form>
+
+      <form id="form-unlock-email" class="fp-form-grid" hidden>
+        <div class="fp-field">
+          <label for="approver-email-input">Allowlisted Admin Email</label>
+          <input id="approver-email-input" class="fp-input" type="email" placeholder="founder@fasalpanna.in" required />
+        </div>
+        <div class="fp-field">
+          <label for="approver-password-input">Supabase Password</label>
+          <input id="approver-password-input" class="fp-input" type="password" required />
+        </div>
+        <button type="submit" class="fp-submit-btn" style="background:linear-gradient(135deg,#059669 0%,#047857 100%);box-shadow:0 6px 18px -4px rgba(5,150,105,0.45);">
+          Sign In &amp; Unlock Console -&gt;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Supabase Connection Modal -->
+  <div id="fp-sb-modal" class="fp-modal-backdrop" hidden>
+    <div class="fp-modal" role="dialog" aria-modal="true" aria-labelledby="sb-modal-title">
+      <h3 id="sb-modal-title" style="margin:0 0 6px;font-family:var(--font-display);font-size:17px;">Connect Live Supabase Project</h3>
+      <p style="margin:0 0 14px;font-size:12.5px;color:#64748B;">
+        Run <code>supabase/schema.sql</code> in your Supabase SQL Editor first, or set these permanently in <code>config.js</code>.
+      </p>
+      <div class="fp-form-grid">
+        <div class="fp-field">
+          <label for="sb-url-input">Supabase Project URL</label>
+          <input id="sb-url-input" class="fp-input" type="url" placeholder="https://xxxx.supabase.co" />
+        </div>
+        <div class="fp-field">
+          <label for="sb-key-input">Supabase Public Anon Key</label>
+          <input id="sb-key-input" class="fp-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI..." />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" id="btn-close-sb" class="fp-btn-sm">Cancel</button>
+          <button type="button" id="btn-save-sb" class="fp-btn-sm approve">Save &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fp-toast" class="fp-toast" hidden></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

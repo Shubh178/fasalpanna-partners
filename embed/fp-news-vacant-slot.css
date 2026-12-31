@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Drop-In Vacant Space Promo Strip for fasalpanna.in/#tab=news
+   Zero layout shift: docks inside existing .fp-news-body above Impact bar
+   ========================================================================== */
+.fp-news-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fp-promo-strip {
+  margin-top: auto;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #F8FAF9 0%, #ECFDF5 100%);
+  border: 1px solid #A7F3D0;
+  border-left: 4px solid #059669;
+  border-radius: 13px;
+  max-height: 92px;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+.fp-promo-strip[hidden] {
+  display: none !important;
+}
+
+.fp-promo-strip.theme-amber {
+  background: linear-gradient(135deg, #FFFDF9 0%, #FFF7ED 100%);
+  border-color: #FED7AA;
+  border-left-color: #EA580C;
+}
+
+.fp-promo-strip.theme-slate {
+  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+  border-color: #BFDBFE;
+  border-left-color: #1D4ED8;
+}
+
+.fp-promo-thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #FFFFFF;
+}
+
+.fp-promo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.fp-promo-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+  flex-wrap: nowrap;
+}
+
+.fp-promo-badge {
+  background: #059669;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fp-promo-strip.theme-amber .fp-promo-badge { background: #EA580C; }
+.fp-promo-strip.theme-slate .fp-promo-badge { background: #1D4ED8; }
+
+.fp-promo-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-promo-tag {
+  margin-left: auto;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  text-transform: uppercase;
+}
+
+.fp-promo-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-promo-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-promo-cta {
+  flex-shrink: 0;
+  background: #FFFFFF;
+  color: #EA580C;
+  border: 1px solid #FED7AA;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.fp-promo-cta:hover {
+  background: #EA580C;
+  border-color: #EA580C;
+  color: #FFFFFF;
+}
+
+@media (max-width: 480px) {
+  .fp-promo-strip { padding: 8px 10px; gap: 9px; max-height: 84px; }
+  .fp-promo-thumb { width: 46px; height: 46px; }
+  .fp-promo-sub, .fp-promo-tag { display: none; }
+  .fp-promo-cta { padding: 6px 10px; font-size: 11px; }
+}

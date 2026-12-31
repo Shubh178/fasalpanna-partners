@@ -1,0 +1,8 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/embed/*
+  Access-Control-Allow-Origin: https://fasalpanna.in
+  Cache-Control: public, max-age=3600
