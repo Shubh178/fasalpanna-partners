@@ -279,11 +279,14 @@
     }
 
     if (!isUnlocked) {
-      switchTab("preview");
+      const eventsPane = document.getElementById("pane-events");
+      const keepEvents = eventsPane && !eventsPane.hidden;
+      if (!keepEvents) switchTab("preview");
     } else {
       updatePendingBadgeAndKpis();
       renderQueue();
     }
+    window.dispatchEvent(new CustomEvent("fp:approverchange", { detail: Object.assign({}, approverState) }));
   }
 
   async function attemptPasskeyUnlock(passkeyInput) {
@@ -1022,8 +1025,11 @@
       btn.classList.toggle("active", btn.dataset.tabTarget === tabName);
     });
     document.getElementById("pane-preview").hidden = tabName !== "preview";
+    const paneEvents = document.getElementById("pane-events");
+    if (paneEvents) paneEvents.hidden = tabName !== "events";
     document.getElementById("pane-queue").hidden = tabName !== "queue";
     document.getElementById("pane-sql").hidden = tabName !== "sql";
+    window.dispatchEvent(new CustomEvent("fp:tabchange", { detail: { tab: tabName } }));
   }
 
   // =========================================================================
@@ -1356,4 +1362,32 @@
       sbModal.hidden = true;
     };
   });
+
+  // Bridge for 3-Month Pan-India Agri-Events Agent (assets/events-agent.js)
+  window.FPPortalBridge = {
+    getSupabase: function () { return supabaseClient; },
+    getApproverState: function () { return Object.assign({}, approverState); },
+    openApproverModal: function () {
+      const m = document.getElementById("fp-approver-modal");
+      if (m) m.hidden = false;
+    },
+    switchTab: switchTab,
+    showToast: showToast,
+    makeSvgThumb: makeSvgThumb,
+    refreshApproverQueue: refreshApproverQueue,
+    loadDraftIntoPortal: function (draft, options) {
+      const opts = options || {};
+      formState = Object.assign({}, formState, JSON.parse(JSON.stringify(draft)));
+      hydrateForm();
+      syncPreviewAndCode();
+      if (opts.switchToPreview !== false) {
+        switchTab("preview");
+      }
+      if (opts.scrollForm) {
+        const formEl = document.getElementById("fp-partner-form");
+        if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (opts.toast) showToast(opts.toast);
+    }
+  };
 })();

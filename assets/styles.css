@@ -1363,3 +1363,401 @@ html, body {
   padding: 6px 10px;
   border-radius: 8px;
 }
+
+/* ==========================================================================
+   v5: 3-MONTH PAN-INDIA AGRI-EVENTS AGENT & PITCH / FREE-LIST WORKSPACE
+   ========================================================================== */
+.fp-events-count-badge {
+  background: var(--emerald-600);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.fp-agent-hero {
+  background: linear-gradient(135deg, #042F24 0%, #064E3B 58%, #1E293B 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 26px -8px rgba(6, 78, 59, 0.35);
+}
+
+.fp-agent-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fp-agent-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-agent-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: rgba(236, 253, 245, 0.82);
+}
+
+.fp-agent-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fp-agent-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.fp-agent-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.fp-agent-btn.primary {
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+  border-color: #F97316;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+}
+
+.fp-agent-btn.emerald {
+  background: #10B981;
+  border-color: #34D399;
+  color: #022C22;
+  font-weight: 800;
+}
+
+.fp-agent-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 680px) {
+  .fp-agent-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fp-agent-kpi {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  padding: 8px 11px;
+}
+
+.fp-agent-kpi small {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(209, 250, 229, 0.78);
+  font-weight: 700;
+}
+
+.fp-agent-kpi strong {
+  font-family: var(--font-mono);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Collapsible AI Config & Add Event Drawers */
+.fp-agent-drawer {
+  background: #F8FAFC;
+  border: 1px solid var(--slate-200);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+/* State-Wise Filter Rail */
+.fp-state-rail {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  scrollbar-width: thin;
+}
+
+.fp-state-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--slate-200);
+  background: #FFFFFF;
+  color: var(--slate-700);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s ease;
+}
+
+.fp-state-chip:hover {
+  border-color: var(--emerald-600);
+  background: var(--emerald-50);
+}
+
+.fp-state-chip.active {
+  background: var(--espresso-900);
+  border-color: var(--espresso-900);
+  color: #FFFFFF;
+}
+
+.fp-state-chip .cnt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+.fp-state-chip.active .cnt {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.fp-events-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.fp-state-group-hdr {
+  margin: 14px 0 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--bg-parchment);
+  border-left: 4px solid var(--emerald-600);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.fp-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-event-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 14px;
+  background: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fp-event-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.08);
+}
+
+.fp-event-card.st-free_listed {
+  border-left: 4px solid var(--emerald-600);
+}
+
+.fp-event-card.st-pitched {
+  border-left: 4px solid #2563EB;
+}
+
+.fp-event-card.st-sponsored {
+  border-left: 4px solid var(--harvest-500);
+  background: #FFFDF9;
+}
+
+.fp-event-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fp-ev-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.fp-ev-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.fp-ev-pill.state {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.fp-ev-pill.countdown {
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.fp-ev-pill.countdown.live {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.fp-ev-pill.pipeline-available {
+  background: #F8FAFC;
+  color: #64748B;
+  border: 1px solid #E2E8F0;
+}
+
+.fp-ev-pill.pipeline-free_listed {
+  background: #D1FAE5;
+  color: #047857;
+}
+
+.fp-ev-pill.pipeline-pitched {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.fp-ev-pill.pipeline-sponsored {
+  background: #FFEDD5;
+  color: #C2410C;
+}
+
+.fp-ev-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.fp-ev-hook {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--slate-600);
+}
+
+.fp-ev-meta-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--slate-500);
+}
+
+.fp-ev-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--slate-200);
+  flex-wrap: wrap;
+}
+
+.fp-btn-freelist {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #A7F3D0;
+  background: #ECFDF5;
+  color: #047857;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.fp-btn-freelist:hover {
+  background: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+}
+
+.fp-btn-pitch {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #FED7AA;
+  background: #FFF7ED;
+  color: #C2410C;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.fp-btn-pitch:hover {
+  background: #EA580C;
+  border-color: #EA580C;
+  color: #FFFFFF;
+}
+
+/* Pitch & Sponsorship Modal */
+.fp-modal-wide {
+  max-width: 610px;
+}
+
+.fp-pitch-textarea {
+  width: 100%;
+  min-height: 175px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--slate-200);
+  background: #F8FAFC;
+  font-family: var(--font-body);
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: var(--slate-900);
+  resize: vertical;
+}

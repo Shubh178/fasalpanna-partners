@@ -206,6 +206,10 @@
       <div class="fp-tabs-header">
         <div class="fp-tab-group">
           <button type="button" class="fp-tab-btn active" data-tab-target="preview">📱 Live 60w News Card</button>
+          <button type="button" id="tab-btn-events" class="fp-tab-btn" data-tab-target="events">
+            🤖 3M India Events
+            <span id="events-count-badge" class="fp-events-count-badge">25</span>
+          </button>
           <!-- Strictly hidden unless Approver Login is unlocked -->
           <button type="button" id="tab-btn-queue" class="fp-tab-btn" data-tab-target="queue" hidden>
             🛡️ Approver Console
@@ -357,6 +361,171 @@
         </div>
       </div>
 
+
+      <!-- TAB 1B: 3-MONTH PAN-INDIA AGRI-EVENTS AGENT (STATE-WISE + PITCH & FREE LIST) -->
+      <div id="pane-events" class="fp-view-pane" hidden>
+        <div class="fp-agent-hero">
+          <div class="fp-agent-hero-top">
+            <div>
+              <h2 class="fp-agent-title">
+                🤖 Pan-India 3-Month Agri-Events Agent
+                <span id="agent-window-pill" style="font-family:var(--font-mono);font-size:11px;font-weight:600;background:rgba(16,185,129,0.2);color:#A7F3D0;padding:2px 9px;border-radius:999px;border:1px solid rgba(52,211,153,0.35);">
+                  Rolling 90d
+                </span>
+              </h2>
+              <p class="fp-agent-sub">
+                Auto-tracks upcoming Krishi Melas, ICAR Fairs &amp; AgriTech Expos state-wise across India — ready for <strong>1-Click Free Listing</strong> or <strong>Sponsor Pitch</strong> on 60w News.
+              </p>
+            </div>
+
+            <div class="fp-agent-actions">
+              <button type="button" id="btn-agent-sync" class="fp-agent-btn emerald" title="Prune expired events, sync Supabase & scan live Agri Wire">
+                🔄 Update 3M Radar
+              </button>
+              <button type="button" id="btn-toggle-ai-agent" class="fp-agent-btn primary" title="Run Gemini + Google Search State-Wise Event Discovery">
+                ✨ AI Deep Scan
+              </button>
+              <button type="button" id="btn-toggle-add-event" class="fp-agent-btn">
+                ➕ Add Event
+              </button>
+            </div>
+          </div>
+
+          <div class="fp-agent-kpis">
+            <div class="fp-agent-kpi">
+              <small>Upcoming (90 Days)</small>
+              <strong id="ev-kpi-total">25</strong>
+            </div>
+            <div class="fp-agent-kpi">
+              <small>States / UTs Active</small>
+              <strong id="ev-kpi-states">14</strong>
+            </div>
+            <div class="fp-agent-kpi">
+              <small>Free Listed on 60w</small>
+              <strong id="ev-kpi-free" style="color:#6EE7B7;">0</strong>
+            </div>
+            <div class="fp-agent-kpi">
+              <small>Pitched / Sponsored</small>
+              <strong id="ev-kpi-pitched" style="color:#FDBA74;">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Gemini Search-Grounded Discovery Drawer -->
+        <div id="agent-ai-drawer" class="fp-agent-drawer" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <strong style="font-family:var(--font-display);font-size:13.5px;">✨ AI Search-Grounded 90-Day Event Discovery (Gemini API)</strong>
+            <button type="button" id="btn-close-ai-drawer" class="fp-btn-sm">Close</button>
+          </div>
+          <p style="margin:0 0 10px;font-size:12px;color:#475569;">
+            Scans live web announcements for newly scheduled State Krishi Melas, SAU Kisan Melas, FPO summits &amp; Agri Expos in the next 90 days. Your API key stays strictly in this browser's local storage.
+          </p>
+          <div class="fp-row-2" style="margin-bottom:10px;">
+            <div class="fp-field">
+              <label for="agent-gemini-key">Gemini API Key (Google AI Studio)</label>
+              <input id="agent-gemini-key" type="password" class="fp-input" placeholder="AIzaSy... (stored locally only)" />
+            </div>
+            <div class="fp-field">
+              <label for="agent-scan-state">Target Scan Scope</label>
+              <select id="agent-scan-state" class="fp-select"></select>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span id="agent-ai-status" style="font-family:var(--font-mono);font-size:11.5px;color:#047857;">Ready to scan rolling 90-day window</span>
+            <button type="button" id="btn-run-gemini-scan" class="fp-btn-sm approve">🚀 Run Live 90-Day Web Scan</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Manual / Organizer Event Submission Drawer -->
+        <div id="agent-add-drawer" class="fp-agent-drawer" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <strong style="font-family:var(--font-display);font-size:13.5px;">➕ Add / Suggest Upcoming Regional Agri Event</strong>
+            <button type="button" id="btn-close-add-drawer" class="fp-btn-sm">Close</button>
+          </div>
+          <form id="form-agent-add-event" class="fp-form-grid">
+            <div class="fp-row-2">
+              <div class="fp-field">
+                <label for="ev-add-title">Event / Krishi Mela Name</label>
+                <input id="ev-add-title" class="fp-input" type="text" maxlength="60" placeholder="e.g. SKNAU Jobner Rabi Kisan Mela 2027" required />
+              </div>
+              <div class="fp-field">
+                <label for="ev-add-org">Organizer / University / Body</label>
+                <input id="ev-add-org" class="fp-input" type="text" maxlength="55" placeholder="e.g. SKNAU Jobner / State Agri Dept" required />
+              </div>
+            </div>
+            <div class="fp-row-2">
+              <div class="fp-field">
+                <label for="ev-add-state">State / UT</label>
+                <select id="ev-add-state" class="fp-select" required></select>
+              </div>
+              <div class="fp-field">
+                <label for="ev-add-city">City &amp; Venue</label>
+                <input id="ev-add-city" class="fp-input" type="text" maxlength="48" placeholder="e.g. Jobner, Jaipur · Campus Ground" required />
+              </div>
+            </div>
+            <div class="fp-row-2">
+              <div class="fp-field">
+                <label for="ev-add-start">Start Date</label>
+                <input id="ev-add-start" class="fp-input" type="date" required />
+              </div>
+              <div class="fp-field">
+                <label for="ev-add-end">End Date</label>
+                <input id="ev-add-end" class="fp-input" type="date" required />
+              </div>
+            </div>
+            <div class="fp-row-2">
+              <div class="fp-field">
+                <label for="ev-add-url">Official Website / Registration Link</label>
+                <input id="ev-add-url" class="fp-input" type="url" placeholder="https://..." required />
+              </div>
+              <div class="fp-field">
+                <label for="ev-add-contact">Organizer Phone or Email (for Pitch)</label>
+                <input id="ev-add-contact" class="fp-input" type="text" maxlength="60" placeholder="+91 98290... or info@..." />
+              </div>
+            </div>
+            <div class="fp-field">
+              <label for="ev-add-hook">Key Highlights for Farmers / FPOs / Dealers (max 95 chars)</label>
+              <input id="ev-add-hook" class="fp-input" type="text" maxlength="95" placeholder="Live seed kits, drone spray demo, FPO buyer-seller meet & free soil testing." required />
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="submit" class="fp-btn-sm approve">💾 Save to 3-Month State Radar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- State-Wise Quick Chips -->
+        <div id="fp-events-state-rail" class="fp-state-rail" aria-label="Filter Events by Indian State"></div>
+
+        <!-- Month, Category, Pipeline & Search Filters -->
+        <div class="fp-events-toolbar">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+            <select id="ev-filter-state-all" class="fp-mini-select" aria-label="All 36 States & UTs"></select>
+            <select id="ev-filter-month" class="fp-mini-select" aria-label="Filter by Month">
+              <option value="ALL">All 3 Months (90d)</option>
+            </select>
+            <select id="ev-filter-cat" class="fp-mini-select" aria-label="Filter by Sector">
+              <option value="ALL">All Agri Sectors</option>
+              <option value="fair">Krishi Mela / KVK Fair</option>
+              <option value="machinery">Machinery, Drone &amp; Precision</option>
+              <option value="horti">Horticulture, Seeds &amp; Organic</option>
+              <option value="dairy">Dairy, Poultry &amp; Livestock</option>
+              <option value="fpo">FPO, Food &amp; Post-Harvest</option>
+            </select>
+            <select id="ev-filter-status" class="fp-mini-select" aria-label="Filter by Pitch/Listing Status">
+              <option value="ALL">All Statuses</option>
+              <option value="available">Available to Pitch / List</option>
+              <option value="free_listed">Free Listed on 60w News</option>
+              <option value="pitched">Pitched to Organizer</option>
+              <option value="sponsored">Paid / Partner Sponsor</option>
+            </select>
+          </div>
+          <input id="ev-search-input" type="search" class="fp-input" style="max-width:220px;padding:6px 11px;font-size:12px;" placeholder="Search city, mela, organizer..." />
+        </div>
+
+        <!-- State-Grouped Event Cards List -->
+        <div id="fp-events-list" class="fp-events-list"></div>
+      </div>
+
       <!-- TAB 2: GATED PARTNER-PORTAL APPROVER CONSOLE -->
       <div id="pane-queue" class="fp-view-pane" hidden>
         <div class="fp-approver-banner">
@@ -500,6 +669,73 @@
   </div>
 
   <div id="fp-toast" class="fp-toast" hidden></div>
+
+  <!-- SPONSORSHIP PITCH & FREE-LIST OUTREACH STUDIO MODAL -->
+  <div id="fp-pitch-modal" class="fp-modal-backdrop" hidden>
+    <div class="fp-modal fp-modal-wide" role="dialog" aria-modal="true" aria-labelledby="pitch-modal-title">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;">
+        <div>
+          <h3 id="pitch-modal-title" style="margin:0;font-family:var(--font-display);font-size:17px;">📲 Event Pitch &amp; Sponsorship Studio</h3>
+          <div id="pitch-modal-sub" style="font-size:12px;color:#64748B;margin-top:2px;"></div>
+        </div>
+        <button type="button" id="btn-close-pitch" style="border:none;background:transparent;font-size:18px;cursor:pointer;color:#64748B;">✕</button>
+      </div>
+
+      <div class="fp-row-2" style="margin-bottom:10px;">
+        <div class="fp-field">
+          <label for="pitch-template-sel">Outreach Pitch Angle</label>
+          <select id="pitch-template-sel" class="fp-select">
+            <option value="tiered">🎯 Free List (₹0) + Featured Sponsor Upgrade</option>
+            <option value="reverse">🔥 Reverse Pitch ("Already Listed — Upgrade Pass CTA")</option>
+            <option value="barter">🤝 Official Digital Media Partner / Stall Barter</option>
+          </select>
+        </div>
+        <div class="fp-field">
+          <label for="pitch-lang-sel">Language &amp; Quoted Package</label>
+          <div style="display:flex;gap:6px;">
+            <select id="pitch-lang-sel" class="fp-select" style="width:110px;">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+            </select>
+            <input id="pitch-price-inp" type="text" class="fp-input" value="₹4,999 (15-Day State Slot)" placeholder="₹4,999" />
+          </div>
+        </div>
+      </div>
+
+      <div class="fp-row-2" style="margin-bottom:10px;">
+        <div class="fp-field">
+          <label for="pitch-phone-inp">Organizer WhatsApp / Phone</label>
+          <input id="pitch-phone-inp" type="text" class="fp-input" placeholder="+91 98290..." />
+        </div>
+        <div class="fp-field">
+          <label for="pitch-email-inp">Organizer Email</label>
+          <input id="pitch-email-inp" type="email" class="fp-input" placeholder="organizer@event.com" />
+        </div>
+      </div>
+
+      <div class="fp-field" style="margin-bottom:12px;">
+        <label for="pitch-body-txt">
+          <span>Ready-to-Send Pitch Message (Editable)</span>
+          <span id="pitch-portal-link-tag" style="font-family:var(--font-mono);font-size:10.5px;color:#059669;">partners.fasalpanna.in</span>
+        </label>
+        <textarea id="pitch-body-txt" class="fp-pitch-textarea"></textarea>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="btn-pitch-wa" class="fp-btn-sm approve">💬 Send WhatsApp</button>
+          <button type="button" id="btn-pitch-email" class="fp-btn-sm" style="border-color:#BFDBFE;background:#EFF6FF;color:#1D4ED8;">📧 Send Email</button>
+          <button type="button" id="btn-pitch-copy" class="fp-btn-sm">📋 Copy Pitch</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="btn-pitch-mark" class="fp-btn-sm">🏷️ Mark Pitched</button>
+          <button type="button" id="btn-pitch-sponsor-load" class="fp-btn-pitch">💎 Load Paid Slot (Prio 25)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="assets/app.js"></script>
+  <script src="assets/events-agent.js"></script>
 </body>
 </html>
