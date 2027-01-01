@@ -1,8 +1,12 @@
 /**
- * Drop-In Client Matcher for fasalpanna.in/#tab=news
- * Reads ONLY 'approved' campaigns (enforced by Supabase RLS) and renders into vacant card space (<35 words)
+ * Drop-In Client Matcher for fasalpanna.in/#tab=news (v3 — Pre-Wired to vtsbvpebwbacgrrybewz)
+ * Reads ONLY 'approved' campaigns (enforced by Supabase RLS) and renders into vacant card space (<35 words).
+ * Logs viewport dwell > 1.5s impressions via IntersectionObserver + RPC track_promo_event.
  */
 window.FasalPannaNewsSlots = (function () {
+  const DEFAULT_SUPABASE_URL = "https://vtsbvpebwbacgrrybewz.supabase.co";
+  const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_m3xss_BNMrxvNK8DhVpQsQ_nRCjCgtI";
+
   let cachedInline = [];
   let cachedInterstitial = [];
   let sbClient = null;
@@ -10,9 +14,15 @@ window.FasalPannaNewsSlots = (function () {
   let dwellTimer = null;
   let observer = null;
 
-  async function init({ supabaseClient, wordThreshold = 35 } = {}) {
-    sbClient = supabaseClient;
+  async function init({ supabaseClient = null, wordThreshold = 35 } = {}) {
     window.__fpWordThreshold = wordThreshold;
+
+    if (supabaseClient) {
+      sbClient = supabaseClient;
+    } else if (window.supabase && typeof window.supabase.createClient === "function") {
+      sbClient = window.supabase.createClient(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY);
+    }
+
     if (!sbClient) return;
 
     const { data, error } = await sbClient

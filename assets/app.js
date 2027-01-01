@@ -19,8 +19,8 @@
   // Simulator-only fallback key (strictly disabled whenever Supabase Live is connected)
   const SIMULATOR_DEMO_PASSKEY = "fp-demo-approve";
 
-  const savedUrl = localStorage.getItem("fp_sb_url") || cfg.SUPABASE_URL;
-  const savedKey = localStorage.getItem("fp_sb_key") || cfg.SUPABASE_ANON_KEY;
+  const savedUrl = (localStorage.getItem("fp_sb_url") || "").trim() || cfg.SUPABASE_URL;
+  const savedKey = (localStorage.getItem("fp_sb_key") || "").trim() || cfg.SUPABASE_ANON_KEY;
   let supabaseClient = null;
 
   // Approver Session State (kept in sessionStorage so closing browser tab auto-locks)
@@ -86,7 +86,7 @@
       title: "Rajasthan AgriTech & FPO Machinery Expo 2027",
       subtitle: "Live drone spray trials, NABARD FPO pavilion & 120+ seed and input stalls.",
       cta_label: "Free Pass ↗",
-      cta_url: "https://fasalpanna.in/?utm_source=60w_news&utm_campaign=jaipur_expo",
+      cta_url: "https://wa.me/919829011223?text=Please%20share%20Free%20Visitor%20Pass%20for%20Rajasthan%20AgriTech%20%26%20FPO%20Expo%202027",
       target_desks: ["Startups & Funding", "FPO & Processing", "Crop Tech & ICAR"],
       target_states: ["RJ"],
       target_districts: ["Jaipur", "Dausa"],
@@ -104,7 +104,7 @@
       title: "₹250/Acre Nano-Urea Spray Booking & Dealer Meet",
       subtitle: "On-spot DGCA pilot booking & 15% early rabi foliar nutrition subsidy.",
       cta_label: "Book Demo ↗",
-      cta_url: "https://fasalpanna.in/?utm_source=60w_news&utm_campaign=kisantech_drone",
+      cta_url: "https://wa.me/919414055880?text=Book%20Nano-Urea%20Drone%20Spray%20Demo%20-%20Fasal%20Panna",
       target_desks: ["ALL"],
       target_states: ["RJ", "MP"],
       target_districts: ["ALL"],
@@ -122,7 +122,7 @@
       title: "Pusa Krishi Vigyan Mela: Climate-Resilient Seeds",
       subtitle: "Direct breeder seed kits for mustard, wheat & chickpea FPO collectives.",
       cta_label: "Get Token ↗",
-      cta_url: "https://fasalpanna.in/?utm_source=60w_news&utm_campaign=pusa_mela",
+      cta_url: "https://www.iari.res.in/?utm_source=fasalpanna_60w_news",
       target_desks: ["Crop Tech & ICAR", "Policy & MSP"],
       target_states: ["ALL"],
       target_districts: ["ALL"],
@@ -140,7 +140,7 @@
       title: "सरसों व गेहूँ रोग निदान एवं मृदा जाँच शिविर",
       subtitle: "कृषि विशेषज्ञों द्वारा तना गलन बचाव व माइक्रोन्यूट्रिएंट किट वितरण।",
       cta_label: "पंजीकरण ↗",
-      cta_url: "https://fasalpanna.in/?utm_source=60w_news&utm_campaign=dausa_camp",
+      cta_url: "https://wa.me/919928044110?text=%E0%A4%B0%E0%A4%AC%E0%A5%80%20%E0%A4%AB%E0%A4%B8%E0%A4%B2%20%E0%A4%B6%E0%A4%BF%E0%A4%B5%E0%A4%BF%E0%A4%B0%20%E0%A4%A6%E0%A5%8C%E0%A4%B8%E0%A4%BE%20%E0%A4%AA%E0%A4%82%E0%A4%9C%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3",
       target_desks: ["ALL"],
       target_states: ["RJ"],
       target_districts: ["Jaipur", "Dausa"],
@@ -764,11 +764,45 @@
           </div>
 
           <div class="fp-action-group">
+            <button type="button" class="fp-btn-sm" data-act="toggle-edit" data-id="${escapeHtml(item.id)}">✏️ Edit URL</button>
             <button type="button" class="fp-btn-sm" data-act="preview" data-id="${escapeHtml(item.id)}">👁️ Test in Card</button>
             ${item.status !== "approved" ? `<button type="button" class="fp-btn-sm approve" data-act="approve" data-id="${escapeHtml(item.id)}">✅ Approve &amp; Publish</button>` : ""}
             ${item.status === "approved" ? `<button type="button" class="fp-btn-sm pause" data-act="pause" data-id="${escapeHtml(item.id)}">⏸️ Pause</button>` : ""}
             ${item.status !== "rejected" ? `<button type="button" class="fp-btn-sm reject" data-act="reject" data-id="${escapeHtml(item.id)}">✕ Reject</button>` : ""}
             <button type="button" class="fp-btn-sm" data-act="delete" data-id="${escapeHtml(item.id)}" title="Delete permanently">🗑️</button>
+          </div>
+        </div>
+
+        <div class="fp-edit-drawer" id="edit-drawer-${escapeHtml(item.id)}" hidden>
+          ${/^https?:\/\/(?:www\.)?fasalpanna\.in\/?(?:\?[^#]*)?$/i.test(String(item.cta_url || "").trim())
+            ? `<div class="fp-url-warn">⚠️ Current URL points to <code>fasalpanna.in</code> without a <code>#tab=</code> target or external registration page. Paste the sponsor's registration/WhatsApp link below.</div>`
+            : ""}
+          <div class="fp-edit-grid">
+            <div>
+              <label>Destination / Registration URL (<code>cta_url</code>)</label>
+              <input type="url" class="fp-input" data-edit-url="${escapeHtml(item.id)}" value="${escapeHtml(item.cta_url)}" placeholder="https://wa.me/91... or https://event-link.com" />
+            </div>
+            <div>
+              <label>CTA Pill Text (max 16)</label>
+              <input type="text" maxlength="16" class="fp-input" data-edit-label="${escapeHtml(item.id)}" value="${escapeHtml(item.cta_label)}" />
+            </div>
+          </div>
+          <div class="fp-edit-grid">
+            <div>
+              <label>Headline (max 60)</label>
+              <input type="text" maxlength="60" class="fp-input" data-edit-title="${escapeHtml(item.id)}" value="${escapeHtml(item.title)}" />
+            </div>
+            <div>
+              <label>Date · Venue · Entry (max 42)</label>
+              <input type="text" maxlength="42" class="fp-input" data-edit-meta="${escapeHtml(item.id)}" value="${escapeHtml(item.meta_strip)}" />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="fp-btn-sm" data-act="gen-wa-url" data-id="${escapeHtml(item.id)}">💬 Auto-Fill WhatsApp Pass Link</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="fp-btn-sm" data-act="toggle-edit" data-id="${escapeHtml(item.id)}">Cancel</button>
+              <button type="button" class="fp-btn-sm approve" data-act="save-edit" data-id="${escapeHtml(item.id)}">💾 Save URL &amp; Update Live</button>
+            </div>
           </div>
         </div>
       `;
@@ -788,6 +822,140 @@
 
     const item = moderationQueue.find((x) => String(x.id) === String(slotId));
     if (!item) return;
+
+    if (action === "toggle-edit") {
+      const drawer = document.getElementById(`edit-drawer-${slotId}`);
+      if (drawer) drawer.hidden = !drawer.hidden;
+      return;
+    }
+
+    if (action === "gen-wa-url") {
+      const rawDigits = String(item.contact_phone || "919829011223").replace(/[^0-9]/g, "");
+      const phone = rawDigits.length === 10 ? "91" + rawDigits : (rawDigits || "919829011223");
+      const titleInp = document.querySelector(`[data-edit-title="${slotId}"]`);
+      const urlInp = document.querySelector(`[data-edit-url="${slotId}"]`);
+      const tText = titleInp ? titleInp.value.trim() : item.title;
+      if (urlInp) {
+        urlInp.value = `https://wa.me/${phone}?text=${encodeURIComponent("Hi, please share pass/registration details for " + tText)}`;
+        showToast("Generated WhatsApp registration URL from contact number");
+      }
+      return;
+    }
+
+    if (action === "save-edit") {
+      const urlInp = document.querySelector(`[data-edit-url="${slotId}"]`);
+      const lblInp = document.querySelector(`[data-edit-label="${slotId}"]`);
+      const titInp = document.querySelector(`[data-edit-title="${slotId}"]`);
+      const metInp = document.querySelector(`[data-edit-meta="${slotId}"]`);
+
+      let nextUrl = (urlInp ? urlInp.value : item.cta_url).trim();
+      const nextLbl = (lblInp ? lblInp.value : item.cta_label).trim() || item.cta_label;
+      const nextTit = (titInp ? titInp.value : item.title).trim() || item.title;
+      const nextMet = (metInp ? metInp.value : item.meta_strip).trim() || item.meta_strip;
+
+      if (!nextUrl || !/^https?:\/\//i.test(nextUrl)) {
+        showToast("Enter a valid https:// destination or wa.me URL");
+        return;
+      }
+      // Prevent bare fasalpanna.in root loop without a hash
+      if (/^https?:\/\/(?:www\.)?fasalpanna\.in\/?(?:\?[^#]*)?$/i.test(nextUrl)) {
+        nextUrl = nextUrl + "#tab=news";
+      }
+
+      if (supabaseClient && String(slotId).length > 12) {
+        // 1. Try in-place RPC admin_update_promo_slot first (preserves impression/click counters)
+        const { data: rpcData, error: rpcErr } = await supabaseClient.rpc("admin_update_promo_slot", {
+          p_slot_id: slotId,
+          p_passkey: approverState.passkey,
+          p_cta_url: nextUrl,
+          p_cta_label: nextLbl,
+          p_title: nextTit,
+          p_meta_strip: nextMet
+        });
+
+        if (!rpcErr && rpcData) {
+          const updatedRow = Array.isArray(rpcData) ? rpcData[0] : rpcData;
+          const idx = moderationQueue.findIndex((x) => String(x.id) === String(slotId));
+          if (idx !== -1 && updatedRow) moderationQueue[idx] = updatedRow;
+          renderQueue();
+          showToast("Updated live campaign URL & copy in-place!");
+          return;
+        }
+
+        // 2. Automatic zero-SQL fallback using existing v2 RPCs (clone -> restore status -> delete old)
+        const prevStatus = item.status;
+        const prevPrio = Number(item.priority || 10);
+        const endsAt = item.ends_at || new Date(Date.now() + 30 * 86400000).toISOString();
+
+        const { error: insErr } = await supabaseClient.from("news_promo_slots").insert([{
+          partner_org: item.partner_org,
+          contact_phone: item.contact_phone,
+          campaign_type: item.campaign_type || "fair",
+          slot_mode: item.slot_mode || "vacant_inline",
+          theme_accent: item.theme_accent || "emerald",
+          badge_label: item.badge_label,
+          meta_strip: nextMet,
+          title: nextTit,
+          subtitle: item.subtitle,
+          thumb_url: item.thumb_url,
+          cta_label: nextLbl,
+          cta_url: nextUrl,
+          target_desks: item.target_desks || ["ALL"],
+          target_states: item.target_states || ["ALL"],
+          target_districts: item.target_districts || ["ALL"],
+          status: "pending",
+          priority: prevPrio,
+          ends_at: endsAt
+        }]);
+
+        if (insErr) {
+          showToast("Update failed: " + insErr.message);
+          return;
+        }
+
+        const { data: freshRows } = await supabaseClient.rpc("admin_list_promo_slots", {
+          p_passkey: approverState.passkey
+        });
+        const newPending = (freshRows || []).find(
+          (r) => String(r.id) !== String(slotId) && r.status === "pending" && r.cta_url === nextUrl && r.title === nextTit
+        );
+
+        if (newPending && prevStatus !== "pending") {
+          const actMap = { approved: "approve", paused: "pause", rejected: "reject" };
+          if (actMap[prevStatus]) {
+            await supabaseClient.rpc("admin_moderate_promo_slot", {
+              p_slot_id: newPending.id,
+              p_action: actMap[prevStatus],
+              p_passkey: approverState.passkey,
+              p_priority: prevPrio,
+              p_duration_days: 30,
+              p_reviewer_note: null
+            });
+          }
+        }
+
+        await supabaseClient.rpc("admin_moderate_promo_slot", {
+          p_slot_id: slotId,
+          p_action: "delete",
+          p_passkey: approverState.passkey,
+          p_priority: null,
+          p_duration_days: null,
+          p_reviewer_note: null
+        });
+
+        await refreshApproverQueue();
+        showToast("Updated live campaign URL & republished!");
+        return;
+      } else {
+        item.cta_url = nextUrl;
+        item.cta_label = nextLbl;
+        item.title = nextTit;
+        item.meta_strip = nextMet;
+        renderQueue();
+        showToast("Updated campaign URL in simulator queue");
+        return;
+      }
+    }
 
     if (action === "preview") {
       formState = JSON.parse(JSON.stringify(item));
@@ -819,8 +987,9 @@
       if (action === "delete") {
         moderationQueue = moderationQueue.filter((x) => String(x.id) !== String(slotId));
       } else if (data) {
+        const updatedRow = Array.isArray(data) ? data[0] : data;
         const idx = moderationQueue.findIndex((x) => String(x.id) === String(slotId));
-        if (idx !== -1) moderationQueue[idx] = data;
+        if (idx !== -1 && updatedRow) moderationQueue[idx] = updatedRow;
       }
     } else {
       // Simulator queue mutation
@@ -1025,6 +1194,11 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting Campaign...";
 
+      if (/^https?:\/\/(?:www\.)?fasalpanna\.in\/?(?:\?[^#]*)?$/i.test(String(formState.cta_url || "").trim())) {
+        formState.cta_url = String(formState.cta_url).trim() + "#tab=news";
+        const urlEl = document.getElementById("in-cta-url");
+        if (urlEl) urlEl.value = formState.cta_url;
+      }
       let finalThumbUrl = formState.thumb_url;
       let refCode = "FP-" + Math.floor(1000 + Math.random() * 9000);
 
