@@ -267,6 +267,8 @@
 
     if (tabQueue) tabQueue.hidden = !isUnlocked;
     if (tabSql) tabSql.hidden = !isUnlocked;
+    const mQueueBtn = document.getElementById("mdock-btn-queue");
+    if (mQueueBtn) mQueueBtn.hidden = !isUnlocked;
 
     if (gateBtn) {
       if (isUnlocked) {
@@ -280,8 +282,9 @@
 
     if (!isUnlocked) {
       const eventsPane = document.getElementById("pane-events");
-      const keepEvents = eventsPane && !eventsPane.hidden;
-      if (!keepEvents) switchTab("preview");
+      const ratesPane = document.getElementById("pane-rates");
+      const keepCurrent = (eventsPane && !eventsPane.hidden) || (ratesPane && !ratesPane.hidden);
+      if (!keepCurrent) switchTab("preview");
     } else {
       updatePendingBadgeAndKpis();
       renderQueue();
@@ -411,6 +414,11 @@
     if (badge) {
       badge.textContent = pendingCount;
       badge.hidden = pendingCount === 0;
+    }
+    const mBadge = document.getElementById("mdock-pending-badge");
+    if (mBadge) {
+      mBadge.textContent = pendingCount;
+      mBadge.hidden = pendingCount === 0;
     }
 
     const kPending = document.getElementById("kpi-pending");
@@ -1016,19 +1024,54 @@
     showToast(msgMap[action] || "Updated");
   }
 
+  let activeWorkspaceTab = "preview";
+
+  function setMobileView(viewMode, targetTab) {
+    if (targetTab) {
+      switchTab(targetTab);
+      return;
+    }
+    document.body.dataset.mobileView = viewMode === "form" ? "form" : "workspace";
+    syncMobileDockActive();
+    if (window.innerWidth <= 1080) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function syncMobileDockActive() {
+    const isForm = document.body.dataset.mobileView === "form";
+    document.querySelectorAll("[data-mnav]").forEach((btn) => {
+      const target = btn.dataset.mnav;
+      const active = isForm ? target === "form" : target === activeWorkspaceTab;
+      btn.classList.toggle("active", active);
+    });
+  }
+
   function switchTab(tabName) {
     if ((tabName === "queue" || tabName === "sql") && !approverState.unlocked) {
       document.getElementById("fp-approver-modal").hidden = false;
       return;
     }
+    activeWorkspaceTab = tabName;
+    document.body.dataset.mobileView = "workspace";
+
     document.querySelectorAll("[data-tab-target]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tabTarget === tabName);
     });
     document.getElementById("pane-preview").hidden = tabName !== "preview";
     const paneEvents = document.getElementById("pane-events");
     if (paneEvents) paneEvents.hidden = tabName !== "events";
+    const paneRates = document.getElementById("pane-rates");
+    if (paneRates) paneRates.hidden = tabName !== "rates";
     document.getElementById("pane-queue").hidden = tabName !== "queue";
     document.getElementById("pane-sql").hidden = tabName !== "sql";
+
+    const slotStateLbl = document.getElementById("sim-slot-state");
+    if (slotStateLbl) {
+      slotStateLbl.hidden = tabName !== "preview";
+    }
+
+    syncMobileDockActive();
     window.dispatchEvent(new CustomEvent("fp:tabchange", { detail: { tab: tabName } }));
   }
 
@@ -1036,10 +1079,85 @@
   // INITIALIZE & BIND EVENTS
   // =========================================================================
   document.addEventListener("DOMContentLoaded", async () => {
+    document.body.dataset.mobileView = "workspace";
     initSupabase(savedUrl, savedKey);
     hydrateForm();
     syncPreviewAndCode();
     syncApproverGateUI();
+
+    document.querySelectorAll("[data-mnav]").forEach((btn) => {
+      btn.onclick = () => {
+        const dest = btn.dataset.mnav;
+        if (dest === "form") {
+          setMobileView("form");
+        } else {
+          switchTab(dest);
+          if (window.innerWidth <= 1080) window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      };
+    });
+
+    const topRatesBtn = document.getElementById("btn-top-rates");
+    if (topRatesBtn) {
+      topRatesBtn.onclick = () => {
+        switchTab("rates");
+        if (window.innerWidth <= 1080) window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    const mobJumpPreview = document.getElementById("btn-mobile-jump-preview");
+    if (mobJumpPreview) {
+      mobJumpPreview.onclick = () => {
+        switchTab("preview");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    const mobEditSlot = document.getElementById("btn-mob-edit-slot");
+    if (mobEditSlot) {
+      mobEditSlot.onclick = () => setMobileView("form");
+    }
+
+    const mobQuickRates = document.getElementById("btn-mob-quick-rates");
+    if (mobQuickRates) {
+      mobQuickRates.onclick = () => {
+        switchTab("rates");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    const wideBtn = document.getElementById("btn-desktop-wide");
+    const wsEl = document.getElementById("fp-workspace");
+    if (wideBtn && wsEl) {
+      wideBtn.onclick = () => {
+        const wide = wsEl.classList.toggle("is-wide");
+        wideBtn.textContent = wide ? "◫ Split View" : "⤢ Wide View";
+      };
+    }
+
+    document.querySelectorAll("[data-sim-frame]").forEach((btn) => {
+      btn.onclick = () => {
+        const isMob = btn.dataset.simFrame === "mobile";
+        document.querySelectorAll("[data-sim-frame]").forEach((b) => b.classList.toggle("active", b === btn));
+        const shell = document.querySelector(".fp-news-shell");
+        if (shell) shell.classList.toggle("is-mobile-frame", isMob);
+      };
+    });
+
+    function applyHashRoute() {
+      const h = (window.location.hash || "").toLowerCase();
+      if (h === "#rates" || h === "#rate-card" || h === "#packages") {
+        switchTab("rates");
+      } else if (h === "#events") {
+        switchTab("events");
+      } else if (h === "#submit" || h === "#form") {
+        setMobileView("form");
+      } else if (h === "#preview") {
+        switchTab("preview");
+      }
+    }
+    applyHashRoute();
+    window.addEventListener("hashchange", applyHashRoute);
 
     // Auto-restore active passkey session if tab refreshed
     const savedSessionPasskey = sessionStorage.getItem("fp_approver_passkey");
@@ -1375,17 +1493,30 @@
     showToast: showToast,
     makeSvgThumb: makeSvgThumb,
     refreshApproverQueue: refreshApproverQueue,
+    setMobileView: setMobileView,
     loadDraftIntoPortal: function (draft, options) {
       const opts = options || {};
       formState = Object.assign({}, formState, JSON.parse(JSON.stringify(draft)));
       hydrateForm();
       syncPreviewAndCode();
-      if (opts.switchToPreview !== false) {
-        switchTab("preview");
+
+      const wsEl = document.getElementById("fp-workspace");
+      const wideBtn = document.getElementById("btn-desktop-wide");
+      if (wsEl && wsEl.classList.contains("is-wide")) {
+        wsEl.classList.remove("is-wide");
+        if (wideBtn) wideBtn.textContent = "⤢ Wide View";
       }
-      if (opts.scrollForm) {
-        const formEl = document.getElementById("fp-partner-form");
-        if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      if (window.innerWidth <= 1080 && opts.mobileFormFirst) {
+        setMobileView("form");
+      } else if (opts.switchToPreview !== false) {
+        switchTab("preview");
+        if (window.innerWidth <= 1080) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (opts.scrollForm) {
+          const formEl = document.getElementById("fp-partner-form");
+          if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
       if (opts.toast) showToast(opts.toast);
     }

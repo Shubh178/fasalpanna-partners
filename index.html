@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Fasal Panna Partners · 60w News Structured Event &amp; Sponsorship Portal</title>
   <meta name="description" content="Submit and approve structured Krishi Mela, FPO Expo, and Agri-Brand sponsorships for Fasal Panna 60w News with zero layout shift." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,24 +29,32 @@
 
       <div class="fp-topbar-actions">
         <span id="fp-conn-status" class="fp-status-badge is-live">SUPABASE LIVE</span>
-        <button type="button" id="btn-open-sb" class="fp-glass-pill">⚡ Supabase Config</button>
+        <button type="button" id="btn-top-rates" class="fp-glass-pill fp-pill-accent" title="View State-Wise Sponsorship Packages">
+          💼 <span class="fp-hide-xs">Rate Card</span><span class="fp-show-xs">Rates</span>
+        </button>
+        <button type="button" id="btn-open-sb" class="fp-glass-pill" title="Configure Supabase Connection">
+          ⚡ <span class="fp-hide-xs">Supabase Config</span><span class="fp-show-xs">DB</span>
+        </button>
         <button type="button" id="btn-approver-gate" class="fp-glass-pill">🔒 Approver Login</button>
         <a href="https://fasalpanna.in/#tab=news" target="_blank" rel="noopener noreferrer" class="fp-glass-pill">
-          fasalpanna.in/#tab=news ↗
+          <span class="fp-hide-xs">fasalpanna.in/#tab=news ↗</span><span class="fp-show-xs">60w ↗</span>
         </a>
       </div>
     </div>
   </header>
 
   <!-- Two-Column Responsive Workspace -->
-  <main class="fp-workspace">
+  <main id="fp-workspace" class="fp-workspace">
     <!-- LEFT: Public Structured Partner Input Form -->
-    <section class="fp-panel" aria-label="Partner Campaign Builder">
+    <section id="fp-panel-form" class="fp-panel" aria-label="Partner Campaign Builder">
       <div class="fp-panel-header">
         <div>
           <h1 class="fp-panel-title">Structured Slot Submission</h1>
           <p class="fp-panel-desc">Strict character caps &amp; 1:1 squircle assets keep the 60w News UI locked at 520px.</p>
         </div>
+        <button type="button" id="btn-mobile-jump-preview" class="fp-btn-sm fp-only-mobile" style="flex-shrink:0;border-color:#A7F3D0;background:#ECFDF5;color:#047857;">
+          📱 Live Card →
+        </button>
       </div>
 
       <div class="fp-panel-body">
@@ -202,26 +210,34 @@
     </section>
 
     <!-- RIGHT: Live 60w News Simulator + GATED Approver Console (Hidden from public sponsors) -->
-    <section class="fp-panel" aria-label="Live 60w News Card Preview and Gated Approver Console">
-      <div class="fp-tabs-header">
-        <div class="fp-tab-group">
-          <button type="button" class="fp-tab-btn active" data-tab-target="preview">📱 Live 60w News Card</button>
+    <section id="fp-panel-main" class="fp-panel" aria-label="Live 60w News Card Preview, 3M Events Agent, Rate Card and Approver Console">
+      <div class="fp-tabs-header no-print">
+        <div class="fp-tab-group" role="tablist">
+          <button type="button" class="fp-tab-btn active" data-tab-target="preview">📱 60w Card</button>
           <button type="button" id="tab-btn-events" class="fp-tab-btn" data-tab-target="events">
-            🤖 3M India Events
-            <span id="events-count-badge" class="fp-events-count-badge">25</span>
+            🤖 3M Events
+            <span id="events-count-badge" class="fp-events-count-badge">27</span>
+          </button>
+          <button type="button" id="tab-btn-rates" class="fp-tab-btn" data-tab-target="rates">
+            💼 Rate Card
           </button>
           <!-- Strictly hidden unless Approver Login is unlocked -->
           <button type="button" id="tab-btn-queue" class="fp-tab-btn" data-tab-target="queue" hidden>
-            🛡️ Approver Console
+            🛡️ Approver
             <span id="pending-count-badge" class="fp-pending-count-badge" hidden>0</span>
           </button>
           <button type="button" id="tab-btn-sql" class="fp-tab-btn" data-tab-target="sql" hidden>
-            🗄️ SQL &amp; Payload
+            🗄️ SQL
           </button>
         </div>
-        <span id="sim-slot-state" style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:#047857;">
-          Active in Vacant Space (520px Height Locked)
-        </span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="sim-slot-state" style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:#047857;">
+            Active in Vacant Space (520px Locked)
+          </span>
+          <button type="button" id="btn-desktop-wide" class="fp-btn-sm fp-only-desktop" title="Toggle Full-Width Workspace on Desktop">
+            ⤢ Wide View
+          </button>
+        </div>
       </div>
 
       <!-- TAB 1: PUBLIC LIVE 60w NEWS SIMULATOR -->
@@ -242,6 +258,10 @@
               <option value="UP:Varanasi">Reader: Varanasi, UP</option>
             </select>
 
+            <div class="fp-frame-toggle fp-only-desktop" title="Preview Desktop vs Mobile 375px Card Width">
+              <button type="button" class="fp-frame-btn active" data-sim-frame="desktop">🖥️ Desktop</button>
+              <button type="button" class="fp-frame-btn" data-sim-frame="mobile">📱 375px</button>
+            </div>
             <select id="sim-desk-select" class="fp-mini-select" aria-label="Simulated Active News Desk">
               <option value="Startups & Funding">Desk: Startups &amp; Funding</option>
               <option value="FPO & Processing">Desk: FPO &amp; Processing</option>
@@ -357,6 +377,16 @@
               <span>Clicks: <strong id="metric-clk">0</strong></span>
               <span>CTR: <strong id="metric-ctr">0.0%</strong></span>
             </div>
+          </div>
+
+          <!-- Mobile Quick Edit & Packages Bar right under Card Preview -->
+          <div class="fp-mobile-preview-cta fp-only-mobile">
+            <button type="button" id="btn-mob-edit-slot" class="fp-btn-sm" style="flex:1;padding:11px 12px;">
+              ✏️ Edit Banner Copy &amp; Submit
+            </button>
+            <button type="button" id="btn-mob-quick-rates" class="fp-btn-pitch" style="flex:1;padding:11px 12px;">
+              💼 View Rate Card
+            </button>
           </div>
         </div>
       </div>
@@ -524,6 +554,191 @@
 
         <!-- State-Grouped Event Cards List -->
         <div id="fp-events-list" class="fp-events-list"></div>
+      </div>
+
+
+      <!-- TAB 1C: INTERACTIVE VISUAL SPONSOR RATE CARD & PRINTABLE 1-PAGE PDF SHEET -->
+      <div id="pane-rates" class="fp-view-pane fp-ratecard-pane" hidden>
+        <div class="fp-rc-hero">
+          <div class="fp-rc-hero-top">
+            <div>
+              <div class="fp-rc-eyebrow">🌱 FASAL PANNA (FASALPANNA.IN) · 2027 AGRI MEDIA KIT</div>
+              <h2 class="fp-rc-title" id="rc-hero-title">
+                State-Wise 60w Agri-News Sponsorship &amp; Event Packages
+              </h2>
+              <p class="fp-rc-sub" id="rc-hero-sub">
+                Native, zero-popup placements inside Fasal Panna's 520px 60-Word Agri-News cards — reaching progressive farmers, Krishi Seva Kendra dealers, FPOs &amp; B.Sc. Ag students by state.
+              </p>
+            </div>
+
+            <div class="fp-rc-toolbar no-print">
+              <div class="fp-rc-lang-pill" role="group" aria-label="Rate Card Language">
+                <button type="button" class="fp-rc-lang-btn active" data-rc-lang="en">EN</button>
+                <button type="button" class="fp-rc-lang-btn" data-rc-lang="hi">हिंदी</button>
+              </div>
+              <select id="rc-state-focus" class="fp-mini-select" aria-label="Target State Package Focus"></select>
+              <button type="button" id="btn-rc-wa-share" class="fp-agent-btn emerald">💬 Share on WhatsApp</button>
+              <button type="button" id="btn-rc-print" class="fp-agent-btn">🖨️ Save 1-Page PDF</button>
+            </div>
+          </div>
+
+          <div class="fp-rc-stats-grid">
+            <div class="fp-rc-stat">
+              <small id="rc-st1-lbl">Core Reader Segments</small>
+              <strong id="rc-st1-val">Farmers · Dealers · FPOs</strong>
+              <span id="rc-st1-sub">Plus B.Sc. Ag Students &amp; KVKs</span>
+            </div>
+            <div class="fp-rc-stat">
+              <small id="rc-st2-lbl">Geo-Targeting Precision</small>
+              <strong id="rc-st2-val">36 States &amp; 6 Desks</strong>
+              <span id="rc-st2-sub">State &amp; District Mandi Sync</span>
+            </div>
+            <div class="fp-rc-stat">
+              <small id="rc-st3-lbl">Native Card UX</small>
+              <strong id="rc-st3-val">Zero-Popup · 520px Lock</strong>
+              <span id="rc-st3-sub">Renders cleanly above Impact bar</span>
+            </div>
+            <div class="fp-rc-stat">
+              <small id="rc-st4-lbl">Live Partner Telemetry</small>
+              <strong id="rc-st4-val">1.5s Dwell + Click RPC</strong>
+              <span id="rc-st4-sub">Direct WhatsApp / Pass Leads</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="fp-rc-note" id="rc-pricing-note">
+          Illustrative Q1 2027 regional package rates (customizable for multi-state expos, SAU/ICAR melas, and seasonal input launches). Select any package below to preview your live 60w News card and submit.
+        </p>
+
+        <div class="fp-rc-tiers-grid" id="rc-tiers-grid">
+          <!-- Tier 1: Free Ecosystem Listing -->
+          <article class="fp-rc-card">
+            <div class="fp-rc-card-top">
+              <span class="fp-rc-badge free" id="rc-t1-badge">COMMUNITY · FREE</span>
+              <h3 class="fp-rc-tier-name" id="rc-t1-name">Ecosystem Event Listing</h3>
+              <div class="fp-rc-price-row">
+                <span class="fp-rc-price">₹0</span>
+                <span class="fp-rc-period" id="rc-t1-period">/ Event Window</span>
+              </div>
+              <p class="fp-rc-tier-desc" id="rc-t1-desc">
+                Complimentary discovery listing for verified Krishi Melas, ICAR/SAU farmer camps &amp; FPO advisories.
+              </p>
+            </div>
+            <ul class="fp-rc-features" id="rc-t1-list">
+              <li>✓ State-targeted vacant-space strip (&lt;35w stories)</li>
+              <li>✓ Standard community rotation (Priority 5)</li>
+              <li>✓ Event dates, city venue &amp; official info link</li>
+              <li>✓ Approver-verified badge in Emerald surface</li>
+            </ul>
+            <button type="button" class="fp-rc-cta free no-print" data-rc-select="free" id="rc-t1-cta">
+              🆓 List Event Free (₹0) →
+            </button>
+          </article>
+
+          <!-- Tier 2: State Vacant-Space Sprint (Featured) -->
+          <article class="fp-rc-card featured">
+            <div class="fp-rc-popular-ribbon" id="rc-t2-ribbon">★ MOST POPULAR FOR EXPOS</div>
+            <div class="fp-rc-card-top">
+              <span class="fp-rc-badge amber" id="rc-t2-badge">FEATURED STATE SLOT</span>
+              <h3 class="fp-rc-tier-name" id="rc-t2-name">State Vacant-Space Sprint</h3>
+              <div class="fp-rc-price-row">
+                <span class="fp-rc-price" id="rc-t2-price">₹4,999</span>
+                <span class="fp-rc-period" id="rc-t2-period">/ 15 Days · 1 State</span>
+              </div>
+              <p class="fp-rc-tier-desc" id="rc-t2-desc">
+                High-priority native banner above the 60w Impact bar driving direct WhatsApp visitor passes &amp; dealer inquiries.
+              </p>
+            </div>
+            <ul class="fp-rc-features" id="rc-t2-list">
+              <li>✓ Priority 25 preemption over free listings</li>
+              <li>✓ Harvest Amber brand surface + 1:1 squircle logo</li>
+              <li>✓ Direct WhatsApp Pass / Stall Booking CTA pill</li>
+              <li>✓ Targeted across chosen State &amp; 60w News Desks</li>
+              <li>✓ Live 1.5s dwell impression &amp; click count report</li>
+            </ul>
+            <button type="button" class="fp-rc-cta primary no-print" data-rc-select="sprint" id="rc-t2-cta">
+              ⚡ Book 15-Day State Sprint →
+            </button>
+          </article>
+
+          <!-- Tier 3: Full-Deck State Takeover -->
+          <article class="fp-rc-card">
+            <div class="fp-rc-card-top">
+              <span class="fp-rc-badge slate" id="rc-t3-badge">INLINE + 6TH CARD DECK</span>
+              <h3 class="fp-rc-tier-name" id="rc-t3-name">Full-Deck State Takeover</h3>
+              <div class="fp-rc-price-row">
+                <span class="fp-rc-price" id="rc-t3-price">₹11,999</span>
+                <span class="fp-rc-period" id="rc-t3-period">/ 30 Days · Up to 3 States</span>
+              </div>
+              <p class="fp-rc-tier-desc" id="rc-t3-desc">
+                Maximum regional visibility combining vacant-space inline banners with a standalone 6th-card swipe deck.
+              </p>
+            </div>
+            <ul class="fp-rc-features" id="rc-t3-list">
+              <li>✓ Top-tier Priority 40 share-of-voice lock</li>
+              <li>✓ Inline &lt;35w Strip + 6th-Card Interstitial Swipe Card</li>
+              <li>✓ Bilingual English + हिंदी regional copy support</li>
+              <li>✓ Multi-state farming belt targeting (up to 3 states)</li>
+              <li>✓ Mid-campaign headline &amp; CTA A/B refresh</li>
+            </ul>
+            <button type="button" class="fp-rc-cta dark no-print" data-rc-select="takeover" id="rc-t3-cta">
+              🔥 Book 30-Day Takeover →
+            </button>
+          </article>
+
+          <!-- Tier 4: Official Digital Media Partner / Barter -->
+          <article class="fp-rc-card barter">
+            <div class="fp-rc-card-top">
+              <span class="fp-rc-badge emerald" id="rc-t4-badge">CO-BRANDED · BARTER</span>
+              <h3 class="fp-rc-tier-name" id="rc-t4-name">Official Digital Partner</h3>
+              <div class="fp-rc-price-row">
+                <span class="fp-rc-price" style="font-size:21px;" id="rc-t4-price">Media Barter</span>
+                <span class="fp-rc-period" id="rc-t4-period">/ Flagship Melas</span>
+              </div>
+              <p class="fp-rc-tier-desc" id="rc-t4-desc">
+                Strategic ecosystem collaboration for national/state Krishi Melas, SAU summits &amp; FPO federations.
+              </p>
+            </div>
+            <ul class="fp-rc-features" id="rc-t4-list">
+              <li>✓ Geo-targeted 60w News visitor pass campaign</li>
+              <li>✓ Featured post in Fasal Panna Community vertical</li>
+              <li>✓ Co-branded QR standee for farmer Crop Guide access</li>
+              <li>✓ Exchanged for Digital Partner logo / demo stall</li>
+            </ul>
+            <button type="button" class="fp-rc-cta outline no-print" data-rc-select="barter" id="rc-t4-cta">
+              🤝 Propose Media Partnership →
+            </button>
+          </article>
+        </div>
+
+        <div class="fp-rc-steps-box">
+          <div class="fp-rc-step">
+            <span class="num">1</span>
+            <div>
+              <strong id="rc-s1-t">Pick Package or 3M Event</strong>
+              <small id="rc-s1-d">Choose a tier above or select your mela from the 3M India Events radar.</small>
+            </div>
+          </div>
+          <div class="fp-rc-step">
+            <span class="num">2</span>
+            <div>
+              <strong id="rc-s2-t">Preview Live 520px Card</strong>
+              <small id="rc-s2-d">Upload your 1:1 logo, test EN/HI copy &amp; verify your WhatsApp/registration link.</small>
+            </div>
+          </div>
+          <div class="fp-rc-step">
+            <span class="num">3</span>
+            <div>
+              <strong id="rc-s3-t">Approval &amp; Live Tracking</strong>
+              <small id="rc-s3-d">Goes live on fasalpanna.in/#tab=news across your target state with real-time CTR stats.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="fp-print-only-footer">
+          <strong>Fasal Panna (fasalpanna.in) — Smart Farming · 60w Agri-News · Community</strong>
+          <span>Self-Serve Portal &amp; Live Card Simulator: https://partners.fasalpanna.in/#rates</span>
+        </div>
       </div>
 
       <!-- TAB 2: GATED PARTNER-PORTAL APPROVER CONSOLE -->
@@ -735,7 +950,35 @@
     </div>
   </div>
 
+
+  <!-- MOBILE & TABLET APP-GRADE BOTTOM NAVIGATION DOCK (< 1080px) -->
+  <nav id="fp-mobile-dock" class="fp-mobile-dock no-print" aria-label="Mobile Workspace Navigation">
+    <button type="button" class="fp-mdock-btn" data-mnav="form">
+      <span class="ico">📝</span>
+      <span>Submit</span>
+    </button>
+    <button type="button" class="fp-mdock-btn active" data-mnav="preview">
+      <span class="ico">📱</span>
+      <span>60w Card</span>
+    </button>
+    <button type="button" class="fp-mdock-btn" data-mnav="events">
+      <span class="ico">🤖</span>
+      <span>3M Events</span>
+      <em id="mdock-events-badge" class="fp-mdock-pip">27</em>
+    </button>
+    <button type="button" class="fp-mdock-btn" data-mnav="rates">
+      <span class="ico">💼</span>
+      <span>Rate Card</span>
+    </button>
+    <button type="button" id="mdock-btn-queue" class="fp-mdock-btn" data-mnav="queue" hidden>
+      <span class="ico">🛡️</span>
+      <span>Admin</span>
+      <em id="mdock-pending-badge" class="fp-mdock-pip warn" hidden>0</em>
+    </button>
+  </nav>
+
   <script src="assets/app.js"></script>
   <script src="assets/events-agent.js"></script>
+  <script src="assets/rate-card.js"></script>
 </body>
 </html>
